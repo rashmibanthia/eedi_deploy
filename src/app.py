@@ -1,5 +1,5 @@
 import os, sys, modal
-from modal import Image, Mount, App, asgi_app, Volume
+from modal import Image, App, asgi_app, Volume
 from fastapi.staticfiles import StaticFiles
 
 # Add the current directory to Python path
@@ -9,7 +9,7 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 # Use existing volume
 models_volume = Volume.from_name("eedi_data_models")
 
-# Define the image first
+# Define the image with local dirs (replaces deprecated Mount)
 image = (modal.Image.debian_slim(python_version="3.12")
          .pip_install(
              "vllm==0.6.4post1",
@@ -21,27 +21,19 @@ image = (modal.Image.debian_slim(python_version="3.12")
              "bitsandbytes",
              "tqdm",
              "joblib"
-         ))
+         )
+         .add_local_dir("../eedi_frontend/dist/", "/app/frontend")
+         .add_local_dir(".", "/app/backend"))
 
 app = App("eedi")
 
-# Mount directories
-frontend_mount = Mount.from_local_dir(
-    "../eedi_frontend/dist/", 
-    remote_path="/app/frontend"
-)
-
-backend_mount = Mount.from_local_dir(
-    ".", 
-    remote_path="/app/backend"
-)
-
 
 @app.function(
-    image=image, 
-    mounts=[frontend_mount, backend_mount],
+    image=image,
     volumes={"/root/cache": models_volume},
-    gpu="A10G"
+    gpu="A100",
+    timeout=600,
+    startup_timeout=600,
 )
 @asgi_app()
 def misconception_analyzer():

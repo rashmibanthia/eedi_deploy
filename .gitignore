@@ -6,3 +6,7 @@ deploy_assets/*.joblib
 deploy_assets/misconception_mapping.csv
 deploy_assets/train_formatted.csv
 .specstory/
+*.pyc
+__pycache__/
+.DS_Store
+.cursorindexingignore

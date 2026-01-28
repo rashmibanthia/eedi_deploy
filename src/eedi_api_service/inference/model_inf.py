@@ -83,6 +83,13 @@ base_model_path = config.qwen14b_base_model_path
 
 lora_path = config.qwen14b_lora_path
 
+print(f"CUDA available: {torch.cuda.is_available()}")
+if torch.cuda.is_available():
+    print(f"GPU device: {torch.cuda.get_device_name(0)}")
+    print(f"GPU memory: {torch.cuda.get_device_properties(0).total_memory / 1e9:.1f} GB")
+else:
+    print("WARNING: No GPU detected! Model will load on CPU (very slow).")
+
 quantization_config = BitsAndBytesConfig(
                             load_in_4bit=True,
                             bnb_4bit_compute_dtype=torch.float16,
