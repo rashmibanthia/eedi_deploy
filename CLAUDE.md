@@ -4,7 +4,7 @@
 
 EEDI Misconception Analyzer — a Modal-deployed ML app that identifies mathematical misconceptions from student quiz responses. Ranked 13th in the [EEDI Kaggle competition](https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/). Uses a fine-tuned Qwen 2.5 14B embedding model with LoRA adapters to retrieve the top 25 misconceptions via cosine similarity search.
 
-Live app: https://rashmibanthia--eedi-misconception-analyzer.modal.run
+Live app: retired (Modal app `eedi` stopped Dec 2026). To redeploy, run `cd src && modal deploy app.py`. This needs the `eedi_data_models` volume and serves at the same URL as before.
 
 ## Architecture
 

@@ -1,13 +1,12 @@
 # EEDI Deploy
 
-Our deployed app can be found here - https://rashmibanthia--eedi-misconception-analyzer.modal.run
+> **Live demo retired (Dec 2026).** The app is no longer hosted. The code is kept here if you want to run it yourself; see the requirements below.
 
-This deployed app is part of our solution (13th Rank) for Kaggle Competition [EEDI](https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/).
+This app is part of our solution (13th place) for the Kaggle competition [EEDI](https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/).
 
-Our solution summary can be found here - https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551673
+Our solution summary can be found here: https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551673
 
-
-If you want to try an example, here is a sample data - 
+To try it locally, here is a sample input:
 
 ```
 {'QuestionText': "Tom and Katie are discussing the \\( 5 \\) plants with these heights:\n\\( 24 \\mathrm{~cm}, 17 \\mathrm{~cm}, 42 \\mathrm{~cm}, 26 \\mathrm{~cm}, 13 \\mathrm{~cm} \\)\nTom says if all the plants were cut in half, the range wouldn't change.\nKatie says if all the plants grew by \\( 3 \\mathrm{~cm} \\) each, the range wouldn't change.\nWho do you agree with?",
@@ -23,7 +22,7 @@ If you want to try an example, here is a sample data -
 
 Notes:
 
-- This app only deploys 14B Qwen2.5 retriever model on A10G GPU on [Modal](https://modal.com/)
+- This app deploys only the fine-tuned Qwen2.5-14B retriever (no reranker). It was hosted on [Modal](https://modal.com/), first on an A10G GPU and later on an A100.
 - Deployed using React / FastAPI / Modal for Deployment.
 - Most of the frontend is developed using [Cursor](https://cursor.com/)
 - Inference is here - `src/eedi_api_service/inference/model_inf.py`
